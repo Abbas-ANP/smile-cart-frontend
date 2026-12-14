@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import routes from "routes";
 import { buildUrl } from "utils/url";
 
-import AddToCart from "../AddToCart";
+import AddToCart from "../Commons/AddToCart";
 
 const ProductListItem = ({
   imageUrl,
