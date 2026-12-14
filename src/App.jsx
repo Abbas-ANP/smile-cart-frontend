@@ -1,9 +1,9 @@
-import { NavLink, Route, Switch } from "react-router-dom";
+import { NavLink, Redirect, Route, Switch } from "react-router-dom";
 
-import "./App.css";
-import Home from "./Components/Home";
-import PageNotFound from "./Components/PageNotFound";
+// import "./App.css";
+import PageNotFound from "./Components/Commons/PageNotFound";
 import Product from "./Components/Product";
+import ProductList from "./Components/ProductList";
 // eslint-disable-next-line import/extensions
 
 const App = () => (
@@ -20,8 +20,9 @@ const App = () => (
       </NavLink>
     </div>
     <Switch>
-      <Route exact component={Product} path="/product" />
-      <Route exact component={Home} path="/" />
+      <Route exact component={ProductList} path="/products" />
+      <Route exact component={Product} path="/products/:slug" />
+      <Redirect exact from="/" to="/products" />
       <Route component={PageNotFound} path="*" />
     </Switch>
   </>
