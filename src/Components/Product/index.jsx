@@ -7,6 +7,7 @@ import { useParams } from "react-router-dom";
 
 import Carousel from "./Carousel";
 
+import AddToCart from "../Commons/AddToCart";
 import Header from "../Commons/Header";
 import PageNotFound from "../Commons/PageNotFound";
 
@@ -68,6 +69,7 @@ const Product = () => {
           <Typography className="font-semibold text-green-600">
             {discountPercentage}% off
           </Typography>
+          <AddToCart {...{ slug }} />
         </div>
       </div>
     </>
