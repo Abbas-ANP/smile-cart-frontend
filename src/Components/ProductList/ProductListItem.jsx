@@ -9,9 +9,8 @@ const ProductListItem = ({
   imageUrl,
   name,
   offerPrice,
-  isInCart,
-  toggleIsInCart,
   slug,
+  availableQuantity,
 }) => (
   <Link
     className="neeto-ui-border-black nerto-ui-rounded-xl flex w-48 flex-col items-center justify-between border p-4"
@@ -22,7 +21,7 @@ const ProductListItem = ({
       {name}
     </Typography>
     <Typography>${offerPrice}</Typography>
-    <AddToCart {...{ isInCart, toggleIsInCart }} />
+    <AddToCart {...{ availableQuantity, slug }} />
   </Link>
 );
 
