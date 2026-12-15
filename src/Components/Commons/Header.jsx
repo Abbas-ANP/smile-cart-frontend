@@ -4,7 +4,7 @@ import { keys } from "ramda";
 import { AiOutlineShoppingCart } from "react-icons/ai";
 import { Link, useHistory } from "react-router-dom";
 import routes from "routes";
-import useCartItemsStore from "src/Stores/useCartItemsStore";
+import useCartItemsStore from "stores/useCartItemsStore";
 
 const Header = ({ title, shouldShowBackButton = true, actionBlock }) => {
   const history = useHistory();

@@ -2,7 +2,7 @@ import classNames from "classnames";
 import { Typography, Button } from "neetoui";
 import { gt, keys } from "ramda";
 import routes from "routes";
-import useCartItemsStore from "src/Stores/useCartItemsStore";
+import useCartItemsStore from "stores/useCartItemsStore";
 
 const PriceCard = ({ totalMrp, totalOfferPrice }) => {
   const totalDiscounts = totalMrp - totalOfferPrice;

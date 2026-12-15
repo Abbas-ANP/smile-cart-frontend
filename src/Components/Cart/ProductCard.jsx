@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { Delete } from "neetoicons";
 import { Alert, Typography } from "neetoui";
-import useCartItemsStore from "src/Stores/useCartItemsStore";
+import useCartItemsStore from "stores/useCartItemsStore";
 
 import ProductQuantity from "../Commons/ProductQuantity";
 

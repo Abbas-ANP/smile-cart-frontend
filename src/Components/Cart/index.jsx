@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import productsApi from "apis/products";
 import { NoData, Toastr } from "neetoui";
 import { keys, isEmpty } from "ramda";
-import useCartItemsStore from "src/Stores/useCartItemsStore";
+import useCartItemsStore from "stores/useCartItemsStore";
 
 import PriceCard from "./PriceCard";
 import ProductCard from "./ProductCard";
