@@ -15,8 +15,8 @@ const ProductQuantity = ({ slug }) => {
 
   const countInputFocus = useRef(null);
 
-  const { availableQuantity } = product;
   const { data: product = {} } = useShowProduct(slug);
+  const { availableQuantity } = product;
 
   const parsedSelectedQuantity = parseInt(selectedQuantity) || 0;
   const isNotValidQuantity = parsedSelectedQuantity >= availableQuantity;
