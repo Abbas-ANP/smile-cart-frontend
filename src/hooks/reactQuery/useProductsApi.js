@@ -1,6 +1,5 @@
 import { QUERY_KEYS } from "constants/query";
 
-import responsiveObserve from "antd/lib/_util/responsiveObserve";
 import productsApi from "apis/products";
 import { existsBy } from "neetocist";
 import { Toastr } from "neetoui";
@@ -30,12 +29,12 @@ export const useFetchCartProducts = slugs => {
     slugs.map(slug => ({
       queryKey: [QUERY_KEYS.PRODUCTS, slug],
       queryFn: () => productsApi.show(slug),
+
       onSuccess: ({ availableQuantity, name }) => {
         if (availableQuantity >= cartItems[slug]) return;
-
         setSelectedQuantity(slug, availableQuantity);
         if (availableQuantity === 0) {
-          Toastr.error(t("product.error.removedFromCart", { name }), {
+          Toastr.error(t("error.removedFromCart", { name }), {
             autoClose: 2000,
           });
         }
@@ -43,8 +42,8 @@ export const useFetchCartProducts = slugs => {
     }))
   );
 
-  const data = responsiveObserve.map(prop("data")).filter(Boolean);
   const isLoading = existsBy({ isLoading: true }, responses);
+  const data = responses.map(prop("data")).filter(Boolean);
 
-  return { data, isLoading };
+  return { isLoading, data };
 };

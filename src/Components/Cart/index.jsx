@@ -1,11 +1,7 @@
-import { useEffect } from "react";
-
-import productsApi from "apis/products";
 import { useFetchCartProducts } from "hooks/reactQuery/useProductsApi";
 import i18n from "i18next";
-import { NoData, Toastr } from "neetoui";
+import { NoData } from "neetoui";
 import { keys, isEmpty } from "ramda";
-import { useTranslation } from "react-i18next";
 import useCartItemsStore from "stores/useCartItemsStore";
 import withTitle from "utils/withTitle";
 
@@ -18,43 +14,11 @@ import { MRP, OFFER_PRICE } from "../constants";
 import { cartTotalOf } from "../utils";
 
 const Cart = () => {
-  const { t } = useTranslation();
-  const { cartItems, setSelectedQuantity } = useCartItemsStore.pick();
   const slugs = useCartItemsStore(store => keys(store.cartItems));
-
   const { data: products = [], isLoading } = useFetchCartProducts(slugs);
 
   const totalMrp = cartTotalOf(products, MRP);
   const totalOfferPrice = cartTotalOf(products, OFFER_PRICE);
-
-  useEffect(() => {
-    fetchCartProducts();
-  }, [cartItems]);
-
-  const fetchCartProducts = async () => {
-    try {
-      const responses = await Promise.all(
-        slugs.map(slug => productsApi.show(slug))
-      );
-
-      responses.forEach(({ availableQuantity, name, slug }) => {
-        if (availableQuantity >= cartItems[slug]) return;
-
-        setSelectedQuantity(slug, availableQuantity);
-        if (availableQuantity === 0) {
-          Toastr.error(t("product.error.removedFromCart", { name }), {
-            autoClose: 2000,
-          });
-        }
-      });
-    } catch (error) {
-      console.log("An error occurred:", error);
-    }
-  };
-
-  useEffect(() => {
-    fetchCartProducts();
-  }, []);
 
   if (isLoading) return <PageLoader />;
 
